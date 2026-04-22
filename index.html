@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sai Kumaru Naidu — AI Artist Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #070710;
+    --surface: #0e0e1c;
+    --neon: #00f5d4;
+    --neon2: #7b2fff;
+    --neon3: #ff3cac;
+    --text: #e8e8f0;
+    --muted: #7070a0;
+    --border: rgba(0,245,212,0.15);
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'Space Grotesk', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font-body); line-height: 1.7; overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.2rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(7,7,16,0.9); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; color: var(--neon); text-decoration: none; }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.875rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--neon); }
+
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    padding: 6rem 2rem 4rem; position: relative; overflow: hidden;
+  }
+  .hero-glow { position: absolute; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(123,47,255,0.18) 0%, transparent 70%); top: 50%; left: 50%; transform: translate(-50%,-50%); pointer-events: none; }
+  .hero-glow2 { position: absolute; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(0,245,212,0.1) 0%, transparent 70%); top: 25%; right: 5%; pointer-events: none; }
+
+  .hero-tag { display: inline-block; border: 1px solid var(--neon); color: var(--neon); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.4rem 1.2rem; border-radius: 2rem; margin-bottom: 1.5rem; animation: fadeUp 0.8s ease both; }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(2.8rem, 7vw, 6rem); font-weight: 800; line-height: 1.05; margin-bottom: 1.5rem; animation: fadeUp 0.8s 0.1s ease both; }
+  .hero h1 span { background: linear-gradient(135deg, var(--neon), var(--neon2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero-sub { font-size: 1.15rem; color: var(--muted); max-width: 520px; margin: 0 auto 2.5rem; animation: fadeUp 0.8s 0.2s ease both; }
+  .hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; animation: fadeUp 0.8s 0.3s ease both; }
+
+  .btn-primary { background: var(--neon); color: #070710; padding: 0.75rem 2rem; border-radius: 0.5rem; font-weight: 700; font-size: 0.9rem; text-decoration: none; display: inline-block; transition: opacity 0.2s, transform 0.2s; }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-2px); }
+  .btn-outline { border: 1px solid var(--border); color: var(--text); padding: 0.75rem 2rem; border-radius: 0.5rem; font-weight: 500; font-size: 0.9rem; text-decoration: none; display: inline-block; transition: border-color 0.2s, color 0.2s, transform 0.2s; }
+  .btn-outline:hover { border-color: var(--neon); color: var(--neon); transform: translateY(-2px); }
+
+  .scroll-hint { position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.4rem; color: var(--muted); font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; animation: fadeIn 1s 1s ease both; }
+  .scroll-hint-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--neon), transparent); animation: scrollLine 1.5s ease infinite; }
+  @keyframes scrollLine { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+  section { padding: 6rem 2rem; max-width: 1100px; margin: 0 auto; }
+  .section-label { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--neon); font-weight: 600; margin-bottom: 0.75rem; }
+  .section-title { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; line-height: 1.1; margin-bottom: 3rem; }
+
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .about-text p { color: var(--muted); margin-bottom: 1.2rem; line-height: 1.8; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.5rem; text-align: center; transition: border-color 0.3s; }
+  .stat-card:hover { border-color: var(--neon); }
+  .stat-num { font-family: var(--font-display); font-size: 2.5rem; font-weight: 800; color: var(--neon); line-height: 1; margin-bottom: 0.3rem; }
+  .stat-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  .skills-section { background: var(--surface); padding: 5rem 0; }
+  .skills-inner { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .skill-card { background: var(--bg); border: 1px solid var(--border); border-radius: 1rem; padding: 1.75rem; transition: border-color 0.3s, transform 0.2s; }
+  .skill-card:hover { border-color: var(--neon2); transform: translateY(-4px); }
+  .skill-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+  .skill-card h3 { font-family: var(--font-display); font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag { background: rgba(0,245,212,0.08); border: 1px solid rgba(0,245,212,0.2); color: var(--neon); font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 0.3rem; font-weight: 500; }
+  .tag.purple { background: rgba(123,47,255,0.1); border-color: rgba(123,47,255,0.3); color: #b08fff; }
+
+  .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+  .video-card { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; overflow: hidden; transition: border-color 0.3s, transform 0.2s; position: relative; }
+  .video-card:hover { border-color: var(--neon3); transform: translateY(-4px); }
+  .video-card video { width: 100%; aspect-ratio: 9/16; max-height: 360px; object-fit: cover; display: block; background: #0a0a18; }
+  .video-info { padding: 1rem 1.25rem; }
+  .video-info h4 { font-family: var(--font-display); font-weight: 700; font-size: 0.9rem; margin-bottom: 0.25rem; }
+  .video-info p { font-size: 0.78rem; color: var(--muted); }
+  .video-badge { position: absolute; top: 0.75rem; left: 0.75rem; background: var(--neon3); color: #fff; font-size: 0.65rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 0.3rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  .insta-section { text-align: center; padding: 5rem 2rem; background: linear-gradient(135deg, rgba(123,47,255,0.08), rgba(0,245,212,0.05)); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .insta-handle { font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 3.5rem); font-weight: 800; background: linear-gradient(135deg, #ff3cac, #7b2fff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 1rem; }
+
+  .contact-section { text-align: center; }
+  .contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
+  .contact-link { display: flex; align-items: center; gap: 0.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 0.75rem; padding: 0.75rem 1.5rem; text-decoration: none; color: var(--text); font-size: 0.875rem; font-weight: 500; transition: border-color 0.2s, color 0.2s; }
+  .contact-link:hover { border-color: var(--neon); color: var(--neon); }
+
+  footer { text-align: center; padding: 2.5rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.78rem; }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+  .fade-in { opacity:0; transform:translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity:1; transform:translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">SKN</a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#work">Work</a>
+    <a href="#contact">Contact</a>
+    <a href="Sai_Kumaru_AI_Artist_Resume_2.pdf" download style="color:var(--neon); border:1px solid var(--neon); padding:0.3rem 0.9rem; border-radius:0.4rem;">Resume ⬇</a>
+    <a href="https://www.instagram.com/naturethe_vibes/" target="_blank" style="color:#ff80cc;">Instagram ↗</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-tag">✦ Available for Freelance</div>
+  <h1>Sai Kumaru<br><span>Naidu Bandaru</span></h1>
+  <p class="hero-sub">AI Artist · Video Editor · Content Creator<br>Crafting cinematic visuals with AI tools, colour grading & storytelling.</p>
+  <div class="hero-ctas">
+    <a href="#work" class="btn-primary">View My Work</a>
+    <a href="https://www.instagram.com/naturethe_vibes/" target="_blank" class="btn-outline">Instagram ↗</a>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-hint-line"></div>
+    <span>Scroll</span>
+  </div>
+</div>
+
+<section id="about">
+  <div class="section-label fade-in">Who I am</div>
+  <div class="about-grid">
+    <div class="about-text fade-in">
+      <div class="section-title">Blending AI<br>with Cinematic Art</div>
+      <p>I'm an AI Artist and Video Editor based in Visakhapatnam, India — passionate about creating visuals that feel alive. I combine AI generation tools with real editing craft to produce content that hits differently.</p>
+      <p>From colour grading with DaVinci Resolve to generating video with Runway ML and Kling AI — I work across the full creative pipeline. I freelance for college clubs and personal clients, turning ideas into cinematic moments.</p>
+      <a href="https://www.instagram.com/naturethe_vibes/" target="_blank" class="btn-primary" style="margin-top:1rem;">See My Feed ↗</a>
+    </div>
+    <div class="about-stats fade-in">
+      <div class="stat-card"><div class="stat-num">3+</div><div class="stat-label">AI Tools<br>Mastered</div></div>
+      <div class="stat-card"><div class="stat-num">3</div><div class="stat-label">Original<br>Reels</div></div>
+      <div class="stat-card"><div class="stat-num">5+</div><div class="stat-label">Freelance<br>Projects</div></div>
+      <div class="stat-card"><div class="stat-num">2+</div><div class="stat-label">Years<br>Editing</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="skills-section" id="skills">
+  <div class="skills-inner">
+    <div class="section-label fade-in">What I use</div>
+    <div class="section-title fade-in">Tools & Skills</div>
+    <div class="skills-grid">
+      <div class="skill-card fade-in">
+        <div class="skill-icon">🎬</div>
+        <h3>Video Editing</h3>
+        <div class="skill-tags">
+          <span class="tag">CapCut — Intermediate</span>
+          <span class="tag">After Effects — Basic</span>
+          <span class="tag">DaVinci Resolve — Basic</span>
+          <span class="tag">Colour Grading</span>
+          <span class="tag">LUTs</span>
+          <span class="tag">Transitions</span>
+          <span class="tag">Motion Titles</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">🤖</div>
+        <h3>AI Generation Tools</h3>
+        <div class="skill-tags">
+          <span class="tag purple">Runway ML</span>
+          <span class="tag purple">Kling AI</span>
+          <span class="tag purple">Pika Labs</span>
+          <span class="tag purple">MidJourney</span>
+          <span class="tag purple">Leonardo AI</span>
+          <span class="tag purple">ChatGPT / Claude</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="work">
+  <div class="section-label fade-in">My Reels</div>
+  <div class="section-title fade-in">Creative Work</div>
+  <div class="portfolio-grid">
+
+    <div class="video-card fade-in">
+      <div class="video-badge">Original</div>
+      <video controls preload="metadata" playsinline>
+        <source src="AQNwBnrozKXMBmO3KOeWVeHB3PTVJRpyJ4Tqk96KX_hNb62yYEyGJljsrp6qQQpilPuX0j6YDWvd0FT5bRpOpXs76KBjZjGYlH4pyQ4.mp4" type="video/mp4">
+      </video>
+      <div class="video-info"><h4>Cinematic Reel #1</h4><p>AI-generated · Colour graded</p></div>
+    </div>
+
+    <div class="video-card fade-in">
+      <div class="video-badge">Original</div>
+      <video controls preload="metadata" playsinline>
+        <source src="AQNgAmhs-CrBO0j2TKEQWJ-0aFKAaTqZ6IihWazAw5onu7MkotfIdAAMg7ADt_iLafHxmEvfBkME0ykON1_u1qSVOLYa81f8hysOlAQ.mp4" type="video/mp4">
+      </video>
+      <div class="video-info"><h4>Cinematic Reel #2</h4><p>CapCut edit · Nature vibes</p></div>
+    </div>
+
+
+    <div class="video-card fade-in">
+      <div class="video-badge">Original</div>
+      <video controls preload="metadata" playsinline>
+        <source src="AQPcFZJtmi9OaywRG9qRyPqZgQNm-ZTKxPXNTGcwi5l9bjazZCoNY8wx7HR7vM0flq48gOkSWZSqTA2L305JM2JV88g3Pal84LF147k.mp4" type="video/mp4">
+      </video>
+      <div class="video-info"><h4>Cinematic Reel #2</h4><p>CapCut edit · Nature vibes</p></div>
+    </div>
+
+</section>
+
+<div class="insta-section">
+  <div class="section-label" style="color:#ff80cc;">Follow the journey</div>
+  <div class="insta-handle">@naturethe_vibes</div>
+  <p style="color:var(--muted); max-width:460px; margin:0 auto 2rem; font-size:0.95rem;">Cinematic AI art, nature visuals & creative experiments — all on Instagram.</p>
+  <a href="https://www.instagram.com/naturethe_vibes/" target="_blank" class="btn-primary" style="background:linear-gradient(135deg,#ff3cac,#7b2fff);color:#fff;">Open Instagram ↗</a>
+</div>
+
+<section id="contact" class="contact-section">
+  <div class="section-label fade-in">Let's create</div>
+  <div class="section-title fade-in">Get in Touch</div>
+  <p style="color:var(--muted); max-width:440px; margin:-1.5rem auto 0; font-size:0.95rem;" class="fade-in">Open to freelance, collabs & creative projects. Drop a message!</p>
+  <div style="margin-top:2rem;" class="fade-in">
+    <a href="Sai_Kumaru_AI_Artist_Resume.docx" download class="btn-primary" style="font-size:1rem; padding:0.9rem 2.5rem;">⬇ Download Resume</a>
+  </div>
+  <div class="contact-links fade-in" style="margin-top:1.5rem;">
+    <a href="mailto:nsai60224@gmail.com" class="contact-link">✉ nsai60224@gmail.com</a>
+    <a href="tel:+918639974773" class="contact-link">📞 +91-8639974773</a>
+    <a href="https://www.instagram.com/naturethe_vibes/" target="_blank" class="contact-link">📸 @naturethe_vibes</a>
+  </div>
+</section>
+
+<footer>
+  <div>Sai Kumaru Naidu Bandaru · Visakhapatnam, India · 2025</div>
+  <div style="margin-top:0.4rem;color:#2a2a4a;">AI Artist · Video Editor · Content Creator</div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 80);
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
